@@ -1,0 +1,9 @@
+{"type": "session", "id": "s1c", "parentSession": "p", "origin": "subagent", "createdAt": 200}
+{"type": "subagent/descriptor", "data": {"provider": "spawn", "label": "s1c"}}
+{"type": "user/message", "data": {"content": [{"type": "text", "text": "Agent lead sent a message: "}, {"type": "text", "text": "cat SKILL.md\none"}, {"type": "text", "text": "Your final answer is delivered automatically if your parent is still online. Include the result and relevant evidence in that answer; the parent does not receive your full transcript, tool output, or reasoning. If your last action is a message to your parent, the completion notice omits your final answer; include the result and relevant evidence in that message."}]}}
+{"type": "request/header", "data": {"header": {"config": {"model": "test"}, "tools": [{"name": "bash"}]}}}
+{"type": "tool/call", "data": {"name": "bash", "arguments": "{\"command\":\"cat SKILL.md\"}"}}
+{"type": "tool/result", "data": {"message": {"content": [{"type": "text", "text": "rules"}]}}}
+{"type": "step/start", "data": {}}
+{"type": "assistant/message", "data": {"message": {"content": [{"type": "text", "text": "{\"n\":1}"}]}, "usage": {"inputTokens": 5, "cacheReadTokens": 3, "cacheWriteTokens": 1, "outputTokens": 2, "totalTokens": 11}}}
+{"type": "turn/end", "time": 210, "data": {"reason": {"kind": "completed"}}}

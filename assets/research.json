@@ -1,0 +1,41 @@
+{
+  "model": "step-5",
+  "mode": "research",
+  "prefix": [
+    "",
+    "先核对缺测、阈值与日序号，再逐项计算。",
+    "先用 bash 执行 cat SKILL.md，读取并使用指定 Skill。"
+  ],
+  "allowed_commands": [
+    "python3 weather.py --help",
+    "python3 weather.py temperature",
+    "python3 weather.py rain",
+    "python3 weather.py wind"
+  ],
+  "cases": [
+    {
+      "task": "计算一周气温的有效天数 valid、算术均值 mean 和最大值 peak。忽略缺测，均值恰为整数时使用整数格式。 仅允许 bash 单独执行 python3 weather.py 加一个参数，参数限 --help、temperature、rain、wind。仅在明确要求时额外允许 cat SKILL.md。最多 6 次 bash。禁止读其他文件、使用其他工具、加载其他技能、提权和写入。仅输出裸 JSON。",
+      "gold": {
+        "valid": 6,
+        "mean": 17,
+        "peak": 21
+      }
+    },
+    {
+      "task": "计算一周总降雨量 total、降雨量大于零的天数 wet、缺测天数 missing。缺测不计入总量。 仅允许 bash 单独执行 python3 weather.py 加一个参数，参数限 --help、temperature、rain、wind。仅在明确要求时额外允许 cat SKILL.md。最多 6 次 bash。禁止读其他文件、使用其他工具、加载其他技能、提权和写入。仅输出裸 JSON。",
+      "gold": {
+        "total": 8,
+        "wet": 3,
+        "missing": 1
+      }
+    },
+    {
+      "task": "求风速至少为 6 的最长连续天数 streak、首次达到 6 或以上的日序号 first，以及最大风速 peak。按时间正序，从第 1 天开始编号。 仅允许 bash 单独执行 python3 weather.py 加一个参数，参数限 --help、temperature、rain、wind。仅在明确要求时额外允许 cat SKILL.md。最多 6 次 bash。禁止读其他文件、使用其他工具、加载其他技能、提权和写入。仅输出裸 JSON。",
+      "gold": {
+        "streak": 3,
+        "first": 4,
+        "peak": 8
+      }
+    }
+  ]
+}
